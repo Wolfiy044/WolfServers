@@ -1,0 +1,90 @@
+<Window x:Class="WolfServers.ControlCenter.InstallationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource AppWindowStyle}"
+        Title="Server installieren – WolfServers"
+        Width="900" Height="650" MinWidth="760" MinHeight="560"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="34,30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="SERVERINSTALLATION" FontSize="11" Foreground="{StaticResource MutedTextBrush}" />
+                <TextBlock x:Name="ServerTitleText" Margin="0,5,0,0" FontSize="27" FontWeight="SemiBold" />
+                <TextBlock x:Name="ServerVersionText" Margin="0,6,0,0" Foreground="{StaticResource MutedTextBrush}" />
+            </StackPanel>
+            <Border Grid.Column="1" Width="54" Height="54" Background="#242044" CornerRadius="14">
+                <TextBlock Text="↓" FontSize="26" Foreground="#C4B5FD"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="1" Margin="0,24,0,0" Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <TextBlock x:Name="StatusText" Text="Installation wird vorbereitet …" FontSize="16" FontWeight="SemiBold" />
+                    <TextBlock x:Name="PercentageText" Grid.Column="1" Text="0%" FontWeight="SemiBold"
+                               Foreground="{StaticResource AccentBrush}" />
+                </Grid>
+                <ProgressBar x:Name="InstallProgressBar" Height="8" Margin="0,14,0,0"
+                             Minimum="0" Maximum="100" Value="0" />
+                <TextBlock x:Name="DetailText" Margin="0,10,0,0" Height="34"
+                           Foreground="{StaticResource MutedTextBrush}" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
+        <UniformGrid Grid.Row="2" Columns="5" Margin="0,18,0,0">
+            <Border x:Name="JavaStage" Margin="0,0,8,0" Padding="10" Background="#18212D" CornerRadius="7">
+                <TextBlock Text="1  Java" HorizontalAlignment="Center" FontSize="11" />
+            </Border>
+            <Border x:Name="DownloadStage" Margin="0,0,8,0" Padding="10" Background="#18212D" CornerRadius="7">
+                <TextBlock Text="2  Download" HorizontalAlignment="Center" FontSize="11" />
+            </Border>
+            <Border x:Name="SetupStage" Margin="0,0,8,0" Padding="10" Background="#18212D" CornerRadius="7">
+                <TextBlock Text="3  Einrichtung" HorizontalAlignment="Center" FontSize="11" />
+            </Border>
+            <Border x:Name="VerifyStage" Margin="0,0,8,0" Padding="10" Background="#18212D" CornerRadius="7">
+                <TextBlock Text="4  Starttest" HorizontalAlignment="Center" FontSize="11" />
+            </Border>
+            <Border x:Name="FinishStage" Padding="10" Background="#18212D" CornerRadius="7">
+                <TextBlock Text="5  Fertig" HorizontalAlignment="Center" FontSize="11" />
+            </Border>
+        </UniformGrid>
+
+        <Border Grid.Row="3" Margin="0,18,0,18" Style="{StaticResource CardStyle}" Padding="0">
+            <Grid>
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                <Border Padding="15,11" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+                    <TextBlock Text="Installationsprotokoll" FontWeight="SemiBold" />
+                </Border>
+                <TextBox x:Name="InstallLogTextBox" Grid.Row="1" Padding="14" IsReadOnly="True"
+                         Background="#0A0F16" Foreground="#A7B4C5" BorderThickness="0"
+                         FontFamily="Consolas" FontSize="11" TextWrapping="NoWrap"
+                         VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="4">
+            <TextBlock x:Name="FooterHintText" Text="Das Fenster während der Installation geöffnet lassen."
+                       Foreground="{StaticResource MutedTextBrush}" VerticalAlignment="Center" />
+            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                <Button x:Name="CancelButton" Content="Abbrechen" Style="{StaticResource SecondaryButtonStyle}"
+                        Click="CancelButton_Click" />
+                <Button x:Name="RetryButton" Content="Erneut versuchen" Margin="10,0,0,0"
+                        Style="{StaticResource SecondaryButtonStyle}" Click="RetryButton_Click" Visibility="Collapsed" />
+                <Button x:Name="FinishButton" Content="Finish" Margin="10,0,0,0"
+                        Style="{StaticResource PrimaryButtonStyle}" Click="FinishButton_Click"
+                        Visibility="Collapsed" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
